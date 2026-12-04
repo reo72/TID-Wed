@@ -3,6 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "情創祭2027 — 東京情報デザイン専門職大学 学園祭Webサイト（試作）",
-  "engines": {"node": ">=18"},
-  "scripts": {"start": "node server.js", "dev": "node --watch server.js", "check": "node --check server.js && node --check public/app.js"}
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
 }

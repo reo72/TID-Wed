@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tid-wed",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  // public/ を静的配信。ファイルが無いパス（/api/* など）だけ Worker が処理します。
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // id を書かなければ、初回デプロイ時に Wrangler が KV ネームスペースを自動作成します。
+  "kv_namespaces": [{ "binding": "DATA" }],
+  "observability": { "enabled": true }
+}

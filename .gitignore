@@ -3,3 +3,5 @@ node_modules/
 admin-config.json
 START_HERE.txt
 *.log
+.dev.vars
+.wrangler/
