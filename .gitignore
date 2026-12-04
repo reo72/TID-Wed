@@ -1,0 +1,5 @@
+node_modules/
+.npm/
+admin-config.json
+START_HERE.txt
+*.log

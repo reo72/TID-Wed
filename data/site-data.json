@@ -1,0 +1,38 @@
+{
+  "config": {
+    "festivalName": "情創祭 2027",
+    "year": "2027",
+    "catchphrase": "キミの“好き”が、きっと見つかる。",
+    "subtitle": "アステルとピリカと、わくわくの冒険へ！",
+    "dates": "開催日程は決定次第公開",
+    "hours": "開催時間は未定です",
+    "location": "東京情報デザイン専門職大学",
+    "mode": "preview",
+    "notice": "2027年度の学園祭の開催日・会場・企画は現在準備中です。サイト内の企画・価格・地図はデモ用です。",
+    "lastUpdated": "2026-10-13"
+  },
+  "events": [
+    {"id":"ev-1","title":"情創ミライステージ","category":"ステージ","time":"時間未定","date":"2027 開催日未定","location":"メインステージ（仮）","description":"アステルとピリカと一緒に楽しむ、学園祭のスペシャルステージ。内容は準備中です。","status":"準備中","image":"stage-preview.webp","featured":true},
+    {"id":"ev-2","title":"学生プロジェクト展示","category":"展示","time":"時間未定","date":"2027 開催日未定","location":"展示エリア（仮）","description":"学生のアイデアや制作物をご紹介します。正式な出展情報は後日公開。","status":"準備中","image":"map-preview.webp","featured":false},
+    {"id":"ev-3","title":"つくってみよう！体験ワークショップ","category":"体験","time":"時間未定","date":"2027 開催日未定","location":"体験ブース（仮）","description":"子どもから大人まで楽しめる体験型企画を想定しています。","status":"準備中","image":"fantasy-campus.webp","featured":false},
+    {"id":"ev-4","title":"星の花探しラリー（企画案）","category":"企画","time":"時間未定","date":"2027 開催日未定","location":"会場全体（仮）","description":"アステルとピリカをテーマにした回遊企画のサンプルです。","status":"準備中","image":"asteru-pirika.webp","featured":false}
+  ],
+  "news": [
+    {"id":"news-1","title":"情創祭2027 公式サイト試作版を公開しました","date":"2026-10-13","category":"お知らせ","description":"こちらはデザイン・機能確認用の試作サイトです。開催の詳細が決まり次第、実際の情報へ差し替えます。","important":false},
+    {"id":"news-2","title":"開催日程は現在調整中です","date":"2026-10-13","category":"重要","description":"画面に表示されるサンプルのイベント・時間・金額は公式情報ではありません。","important":true}
+  ],
+  "foods": [
+    {"id":"fd-1","title":"情創バーガー（メニュー例）","category":"フード","price":0,"location":"飲食エリア（仮）","description":"画像はデザイン見本です。販売有無・価格は未定です。","status":"準備中","image":"food-preview.webp"},
+    {"id":"fd-2","title":"星の花クレープ（メニュー例）","category":"スイーツ","price":0,"location":"飲食エリア（仮）","description":"デモ用のメニューです。実際の販売情報ではありません。","status":"準備中","image":"fantasy-campus.webp"},
+    {"id":"fd-3","title":"星空クリームソーダ（メニュー例）","category":"ドリンク","price":0,"location":"飲食エリア（仮）","description":"正式な出店が決まったら写真・価格を差し替えます。","status":"準備中","image":"food-preview.webp"}
+  ],
+  "spots": [
+    {"id":"sp-1","title":"メインステージ（仮）","category":"ステージ","description":"位置はデモ用です。実際の校舎マップではありません。","x":47,"y":30},
+    {"id":"sp-2","title":"展示エリア（仮）","category":"展示","description":"出展場所は後日確定します。","x":26,"y":49},
+    {"id":"sp-3","title":"飲食エリア（仮）","category":"飲食","description":"出店の場所は後日確定します。","x":72,"y":49},
+    {"id":"sp-4","title":"体験ブース（仮）","category":"体験","description":"企画の詳細は後日公開します。","x":20,"y":77},
+    {"id":"sp-5","title":"総合案内（仮）","category":"案内","description":"受付・総合案内の場所は未確定です。","x":53,"y":76},
+    {"id":"sp-6","title":"休憩所（仮）","category":"設備","description":"当日の休憩場所は後日公開します。","x":85,"y":76}
+  ],
+  "surveys": []
+}
