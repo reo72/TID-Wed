@@ -1,0 +1,27 @@
+/* Additional visitor pages use the existing ribbons, illustrations and palette. */
+.visitor-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 24px;padding:12px;background:#fffdf2;border:1px solid #d7bf79;border-radius:16px}
+.visitor-links a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;text-decoration:none;border-radius:24px;color:#075b3d;font-size:14px;font-weight:800}
+.visitor-links a:hover,.visitor-links a[aria-current]{background:#086644;color:white}
+.visitor-links svg,.visitor-page svg{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
+.visitor-page{font-size:16px;line-height:1.85}
+.visitor-page .section{background:#fffef4}
+.visitor-page .section-title{flex-wrap:wrap;gap:12px}
+.visitor-page .title-ribbon{max-width:100%}
+.visitor-page .title-ribbon h2{font-size:clamp(20px,3vw,27px);overflow-wrap:anywhere}
+.visitor-page .warning-note,.visitor-note{font-size:14px;line-height:1.8}
+.visitor-page .warning-note>svg{display:inline-block}
+.visitor-note{background:#f3f6e7;border:1px solid #d9dfbd;border-radius:10px;padding:12px;color:#34503c}
+.visitor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.visitor-panel{background:linear-gradient(140deg,#f7ffed,#fffaf0);border:1px solid #d7c88b;border-radius:16px;padding:20px}
+.visitor-panel h3{color:#075b3d;margin:0 0 10px;font-size:18px}.visitor-panel p{margin:0 0 12px}
+.visitor-facts{margin:20px 0}.visitor-facts>div{display:grid;grid-template-columns:135px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid #dce2c9}.visitor-facts dt{font-weight:800;color:#075b3d}.visitor-facts dd{margin:0;overflow-wrap:anywhere}
+.visitor-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}.visitor-actions a,.visitor-actions button{min-height:44px;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.visitor-jumps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.visitor-jumps a{text-decoration:none;min-height:44px}
+.faq-group{margin:30px 0;scroll-margin-top:25px}.faq-group h3{color:#075b3d;border-bottom:2px solid #d6b25e;padding-bottom:10px}
+.visitor-question{border:1px solid #d5dcbf;border-radius:12px;margin:12px 0;background:#fffef9;overflow:hidden}
+.visitor-question summary{padding:16px 20px;cursor:pointer;font-weight:800;color:#075b3d}.visitor-question[open] summary{background:#eef5df}.visitor-question>div{padding:3px 20px 20px}.visitor-question p{margin:14px 0}
+.schedule-group{margin:30px 0}.schedule-group>h3{color:#075b3d;border-bottom:2px solid #d6b25e;padding-bottom:10px}
+.schedule-row{display:grid;grid-template-columns:130px 1fr;gap:12px 24px;padding:22px 0;border-bottom:1px solid #d7dfc6}.schedule-time{display:flex;gap:8px;align-items:start;color:#075b3d;padding-top:4px}.schedule-row h3{font-size:19px;margin:8px 0}.schedule-row p{margin:8px 0}.schedule-row .visitor-actions{grid-column:2;margin:0}.schedule-cancelled{color:#8d2333;background:#ffe5e5}
+.visitor-theme{text-align:center;background:linear-gradient(130deg,#eaf7df,#fff6d9);padding:25px;border-radius:20px;border:1px solid #d7b85e;margin:20px 0}.visitor-theme h2{font:700 40px/1.5 'Yu Mincho',serif;color:#075b3d;margin:10px 0}.visitor-theme p{margin:0}
+.character-profile{display:grid;grid-template-columns:40% 1fr;gap:30px;align-items:center}.character-portrait{background:radial-gradient(ellipse,#f4e4ae,transparent 70%);padding:15px}.character-portrait img{width:100%;height:auto;max-height:450px;object-fit:contain}.character-profile h2{font:700 32px/1.5 'Yu Mincho',serif;color:#075b3d;margin:12px 0}.character-profile blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid #d7b65b;background:#f6f3df;font-weight:800}.character-profile .visitor-facts>div{grid-template-columns:95px 1fr;gap:12px}
+@media(max-width:700px){.visitor-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}.visitor-links a{padding:8px 5px;justify-content:center;font-size:13px}.visitor-page .section{padding:16px}.visitor-grid,.character-profile{grid-template-columns:1fr}.visitor-facts>div{grid-template-columns:90px 1fr;gap:10px}.schedule-row{grid-template-columns:1fr}.schedule-row .visitor-actions{grid-column:1}.character-profile{gap:10px}.character-portrait img{max-height:300px}.visitor-page .badge-demo,.visitor-page .chip{font-size:14px}.visitor-actions a,.visitor-actions button{font-size:14px}.visitor-page .pill-button{padding:12px 16px}.visitor-question summary{padding:14px}.visitor-question>div{padding:3px 14px 16px}}
