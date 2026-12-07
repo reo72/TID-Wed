@@ -52,7 +52,7 @@ html.big-text body{font-size:18px}html.big-text .section p,html.big-text .item-c
 .section::after{content:"";bottom:-5px;right:-7px;width:90px;height:80px;background:url('/assets/deco-bottom-right.webp') bottom right/contain no-repeat;opacity:.8;z-index:2}
 .section-title,.section>form,.section>.two-up{position:relative;z-index:3}
 .title-ribbon{border-radius:7px 26px 22px 7px;box-shadow:0 3px 0 #b6a449,0 4px 12px #004c2840}
-.footer-floral{height:115px;background:url('/assets/deco-vine.webp') center bottom/auto 180px repeat-x;opacity:.97}
+.footer-floral{height:115px;background:url('/assets/deco-vine.webp') center bottom/auto 108px repeat-x;opacity:.97}
 .mascot-strip .mascot-duo{display:flex;align-items:center;justify-content:center;width:min(55%,385px);flex-shrink:0}
 .mascot-strip .mascot-duo img{width:50%;max-width:none;filter:drop-shadow(0 5px 7px #1d593a40);animation:mascot-bob 5s ease-in-out infinite}
 .mascot-strip .mascot-duo img:nth-child(2){animation-delay:-2s;margin-left:-8%}
@@ -76,7 +76,7 @@ html.big-text body{font-size:18px}html.big-text .section p,html.big-text .item-c
  .nav-card.nav-illustrated{aspect-ratio:1/1.04;min-height:104px}
  .section::before,.section::after{width:50px;height:52px}
  .mascot-strip .mascot-duo{width:57%}
- .footer-floral{height:70px;background-size:auto 108px}
+ .footer-floral{height:70px;background-size:auto 66px}
 }
 @media(min-width:701px) and (max-width:900px){.festival-hero-identity{width:57%}.hero-asteru{right:17%}}
 @media(max-width:360px){.festival-hero{height:350px}.festival-hero-identity{width:91%}.nav-card.nav-illustrated{min-height:89px}}
