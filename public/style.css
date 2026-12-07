@@ -182,3 +182,6 @@ html.big-text body{font-size:18px}html.big-text .section p,html.big-text .item-c
 
 /* ボタン帯の背景・枠・影を消す */
 .nav-tray{background:none;border:0;box-shadow:none}
+
+/* 注意書きのアイコンが幅いっぱいに広がらないよう大きさを固定 */
+.warning-note>svg{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:2px;color:#c58a1c}
