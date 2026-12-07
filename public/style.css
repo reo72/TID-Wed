@@ -179,3 +179,6 @@ html.big-text body{font-size:18px}html.big-text .section p,html.big-text .item-c
 
 /* Additions retain the supplied festival styling. */
 .festival-theme{text-align:center;color:#174c35;font-weight:700;font-size:clamp(14px,2vw,20px);margin:8px auto;padding:6px 14px;background:#ffffeee8;border-radius:20px;max-width:fit-content}.spot-events{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.modal-card .pill-button{margin:8px 8px 8px 0}
+
+/* ボタン帯の背景・枠・影を消す */
+.nav-tray{background:none;border:0;box-shadow:none}
