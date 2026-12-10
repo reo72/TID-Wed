@@ -239,3 +239,23 @@ body::after{
  .hero-sheen{background:none}
  .title-ribbon::after{display:none}
 }
+
+/* ---------- スマホのヒーロー：文字の段とキャラの段を上下に分け、重ならないようにする ---------- */
+@media(max-width:700px){
+ .festival-hero,.festival-hero--home,.festival-hero:not(.festival-hero--home){
+  height:auto!important;aspect-ratio:auto!important;
+  padding-bottom:calc(50vw + 26px);
+ }
+ .festival-hero .festival-hero-identity{
+  position:relative;top:auto;left:auto;width:100%;
+  padding:0 4% 2px;
+ }
+ /* ロゴ画像のアニメーションがキャッチコピーの上に描かれて文字が欠けるのを防ぐ */
+ .festival-lead,.festival-theme,.hero-title-tag{position:relative;z-index:2}
+ .festival-theme{font-size:clamp(13px,3.6vw,16px);margin:6px auto 0}
+ .festival-hero .hero-mascot{max-height:none;height:auto;bottom:18px}
+ .festival-hero .hero-asteru{width:53%;left:-1%;right:auto}
+ .festival-hero .hero-pirika{width:50%;right:-1%;left:auto}
+}
+/* メニューボタンの「メニュー」が2行に折れないように */
+.menu-toggle span{white-space:nowrap}
