@@ -91,13 +91,7 @@ body::after{
 @keyframes lx-sweep{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
 
 /* ---------- メインのナビ（6つの絵のボタン） ---------- */
-.nav-tray{
- border:2px solid transparent;
- background:
-  linear-gradient(90deg,#e6f8dc,#fffbe9 50%,#e6f8dc) padding-box,
-  var(--lx-gold-grad) border-box;
- box-shadow:inset 0 0 0 2px #fff,0 10px 22px rgba(4,52,36,.28);
-}
+/* ボタンの後ろの帯は付けない（2026-12-07 に帯を消した方針を維持） */
 .nav-card.nav-illustrated{transition:transform .35s cubic-bezier(.2,.8,.2,1.2),filter .3s ease}
 .nav-card.nav-illustrated:hover img{filter:drop-shadow(0 0 4px #ffe38a) drop-shadow(0 6px 8px rgba(20,80,50,.25))}
 
