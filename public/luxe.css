@@ -1,0 +1,247 @@
+@charset "UTF-8";
+/* ============================================================
+   LUXE — 金とエメラルドの豪華仕上げ（2026-12）
+   既存の style.css / visitor-pages.css の上に重ねるだけの層。
+   このファイルの <link> を外せば、元の見た目に戻る。
+   ============================================================ */
+:root{
+ --lx-gold:#d6a948;
+ --lx-gold-deep:#a87822;
+ --lx-gold-grad:linear-gradient(135deg,#fff4c9 0%,#e4b955 20%,#a8771f 46%,#f6d983 68%,#b98a2c 100%);
+ --lx-emerald:#04432f;
+ --lx-emerald-2:#0a6a47;
+ --lx-ivory:#fffcf1;
+ --lx-serif:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+}
+
+/* ---------- ページ全体の背景：PCでは城と花の庭を一面に ---------- */
+body{background:#0b3a2b}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 50% 120%,rgba(3,40,28,.75),transparent 60%),
+  radial-gradient(ellipse 60% 90% at 50% 40%,transparent 55%,rgba(2,30,20,.45)),
+  linear-gradient(180deg,rgba(6,52,36,.10),rgba(4,38,27,.55)),
+  url('/assets/festival-garden-wide.webp') center top/cover no-repeat;
+}
+/* きらめく金の星屑（背景の上、サイト本体の下） */
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85;
+ background:
+  radial-gradient(2px 2px at 8% 18%,#fff6c8 50%,transparent 51%),
+  radial-gradient(3px 3px at 14% 62%,#ffe08a 50%,transparent 51%),
+  radial-gradient(2px 2px at 21% 36%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 79% 22%,#fff6c8 50%,transparent 51%),
+  radial-gradient(3px 3px at 88% 54%,#ffe08a 50%,transparent 51%),
+  radial-gradient(2px 2px at 93% 80%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 5% 88%,#ffe08a 50%,transparent 51%),
+  radial-gradient(2px 2px at 84% 8%,#fff 50%,transparent 51%);
+ animation:lx-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes lx-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* サイト本体を金の額縁に収める */
+.site-shell{
+ border-left:1px solid transparent;border-right:1px solid transparent;
+ box-shadow:0 0 0 1px rgba(255,236,170,.55),0 0 0 6px rgba(4,52,36,.55),0 0 0 7px rgba(214,169,72,.75),0 30px 90px rgba(0,25,15,.55);
+}
+@media(min-width:701px){
+ .site-shell{margin:28px auto 40px;border-radius:26px;overflow:hidden}
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header{
+ background:linear-gradient(180deg,#fffef8,#fff8e4);
+ position:relative;
+}
+.site-header::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+ background:var(--lx-gold-grad);box-shadow:0 2px 8px rgba(150,105,20,.35);
+}
+.menu-toggle{
+ background:linear-gradient(150deg,#0e7a52,#033e2b 70%);
+ border:2px solid var(--lx-gold);
+ box-shadow:inset 0 0 0 2px rgba(255,240,190,.35),0 6px 14px rgba(3,50,33,.35);
+}
+
+/* ---------- ヒーロー：金の額縁と光の帯 ---------- */
+.festival-hero{position:relative}
+.festival-hero::before{
+ content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
+ border:3px solid transparent;
+ background:var(--lx-gold-grad) border-box;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);
+ mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+}
+/* マスクに対応しない環境向け：内側の細い金線だけを見せる */
+@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+ .festival-hero::before{background:none;border-color:var(--lx-gold)}
+}
+.festival-hero:has(.reference-hero-v3) .hero-sheen,.festival-hero .hero-sheen{display:block}
+.reference-hero-v3{animation:lx-hero-in 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lx-hero-in{from{opacity:0;transform:scale(1.04);filter:saturate(.7) brightness(1.08)}to{opacity:1;transform:none;filter:none}}
+/* 光が額縁をなでるように通過する */
+.hero-sheen{
+ position:absolute;inset:0;z-index:7;pointer-events:none;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,252,230,.42) 50%,transparent 62%) no-repeat;
+ background-size:220% 100%;background-position:150% 0;
+ animation:lx-sweep 7s ease-in-out 1.2s infinite;
+}
+@keyframes lx-sweep{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+
+/* ---------- メインのナビ（6つの絵のボタン） ---------- */
+.nav-tray{
+ border:2px solid transparent;
+ background:
+  linear-gradient(90deg,#e6f8dc,#fffbe9 50%,#e6f8dc) padding-box,
+  var(--lx-gold-grad) border-box;
+ box-shadow:inset 0 0 0 2px #fff,0 10px 22px rgba(4,52,36,.28);
+}
+.nav-card.nav-illustrated{transition:transform .35s cubic-bezier(.2,.8,.2,1.2),filter .3s ease}
+.nav-card.nav-illustrated:hover img{filter:drop-shadow(0 0 4px #ffe38a) drop-shadow(0 6px 8px rgba(20,80,50,.25))}
+
+/* お知らせの帯 */
+.announcement-strip-v3{
+ background:linear-gradient(90deg,#063f2c,#0a5a3e 50%,#063f2c);
+ color:#fbecb8;border:0;letter-spacing:.04em;
+ box-shadow:inset 0 1px 0 rgba(255,232,160,.6),inset 0 -2px 0 var(--lx-gold-deep),0 6px 14px rgba(3,45,30,.25);
+}
+.announcement-strip-v3 strong{background:var(--lx-gold-grad);color:#3b2a05;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ---------- セクション：象牙色のカードに金の縁 ---------- */
+.section{
+ border:2px solid transparent;
+ background:
+  linear-gradient(180deg,rgba(255,253,244,.985),rgba(253,250,236,.985)) padding-box,
+  var(--lx-gold-grad) border-box;
+ box-shadow:
+  inset 0 0 0 4px rgba(255,255,255,.9),
+  inset 0 0 0 5px rgba(214,169,72,.45),
+  0 14px 32px rgba(3,50,33,.22),
+  0 2px 0 rgba(168,120,34,.25);
+}
+.map-feature-v3{
+ background:var(--lx-gold-grad);padding:3px;border:0;
+}
+.map-feature-v3 .reference-map-link{border-radius:17px 17px 0 0}
+.map-feature-v3 .fineprint{border-radius:0 0 17px 17px}
+.reference-map-link img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.reference-map-link:hover img{transform:scale(1.025)}
+
+/* 見出しのリボン：明朝体＋金の縁＋光沢 */
+.title-ribbon{
+ position:relative;overflow:hidden;
+ border:2px solid transparent;
+ background:
+  linear-gradient(110deg,#03492f,#0a6d48 55%,#044a31) padding-box,
+  var(--lx-gold-grad) border-box;
+ box-shadow:inset 0 0 0 1px rgba(255,236,170,.35),0 4px 0 #8f6a1d,0 8px 18px rgba(0,60,35,.35);
+}
+.title-ribbon h2{font-family:var(--lx-serif);font-weight:900;letter-spacing:.08em;text-shadow:0 1px 0 rgba(0,0,0,.25),0 0 14px rgba(255,220,130,.35)}
+.title-ribbon svg{color:#ffe08a;filter:drop-shadow(0 0 4px rgba(255,210,100,.6))}
+.title-ribbon::after{
+ content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,245,200,.35),transparent);
+ transform:skewX(-18deg);animation:lx-ribbon 6s ease-in-out infinite;
+}
+.section:nth-of-type(2n) .title-ribbon::after{animation-delay:-3s}
+@keyframes lx-ribbon{0%,60%{left:-60%}100%{left:130%}}
+
+/* 本文の見出し・強調も明朝でそろえる */
+.spotlight h3,.item-card h3,.festival-lead,.hero-title-tag h1,.mascot-strip p,.visitor-page h2,.visitor-page h3{font-family:var(--lx-serif)}
+.mascot-strip p{color:#0a5a3d;font-weight:700;letter-spacing:.1em}
+
+/* ---------- ボタン類 ---------- */
+.pill-button,.primary-button{
+ position:relative;overflow:hidden;isolation:isolate;
+ border:2px solid transparent;
+ background:linear-gradient(120deg,#0b7f55,#023f2b) padding-box,var(--lx-gold-grad) border-box;
+ box-shadow:inset 0 1px 0 rgba(255,240,190,.45),0 5px 0 #6f5214,0 10px 18px rgba(2,50,33,.3);
+ letter-spacing:.05em;
+}
+.pill-button::after,.primary-button::after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,246,205,.45) 50%,transparent 70%) -120% 0/60% 100% no-repeat;
+ transition:background-position .7s ease;
+}
+.pill-button:hover::after,.primary-button:hover::after{background-position:220% 0}
+.soft-link{
+ border:1px solid transparent;
+ background:linear-gradient(#fffdf4,#fffdf4) padding-box,var(--lx-gold-grad) border-box;
+ color:#05553a;box-shadow:0 2px 6px rgba(120,90,20,.15);
+ transition:transform .2s,box-shadow .2s;
+}
+.soft-link:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(120,90,20,.25);background:linear-gradient(#fff6da,#fff6da) padding-box,var(--lx-gold-grad) border-box}
+
+/* ---------- 一覧・カード ---------- */
+.event-line{transition:background .25s,padding .25s;border-radius:10px}
+.event-line:hover{background:linear-gradient(90deg,rgba(255,236,170,.35),transparent);padding-left:6px}
+.event-line time{background:linear-gradient(160deg,#eaf9e6,#d4f0d6);border:1px solid #c9e2c2;font-family:var(--lx-serif)}
+.meta svg{width:16px;height:16px;flex:none}
+/* 寸法の指定がないアイコンが画面いっぱいに広がらないようにする（個別の指定があればそちらが優先） */
+:where(.main-area,.modal-card) svg{width:1.3em;height:1.3em;flex:none;vertical-align:-.2em}
+.spotlight>img{border:2px solid transparent;background:var(--lx-gold-grad) border-box;box-shadow:0 8px 20px rgba(4,50,33,.25)}
+.item-card{
+ border:2px solid transparent;
+ background:linear-gradient(#fff,#fffdf6) padding-box,var(--lx-gold-grad) border-box;
+ box-shadow:0 8px 20px rgba(4,50,33,.14);
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+}
+.item-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(4,50,33,.22)}
+.news-row{transition:background .25s;border-radius:10px}
+.news-row:hover{background:rgba(255,240,190,.28)}
+
+/* ---------- フッター：深い緑に金の星 ---------- */
+.footer-floral{position:relative;z-index:2;margin-bottom:-28px}
+.site-footer{
+ position:relative;overflow:hidden;padding-top:44px;
+ background:
+  radial-gradient(ellipse at 50% 0,rgba(255,214,120,.22),transparent 55%),
+  url('/assets/deco-stars.webp') center 70%/min(560px,90%) auto no-repeat,
+  linear-gradient(160deg,#075a3f,#02301f 70%);
+ border-top:3px solid var(--lx-gold);
+}
+.site-footer::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(160deg,rgba(7,90,63,.88),rgba(2,48,31,.93) 70%);
+}
+.site-footer>*{position:relative}
+.site-footer img{border:2px solid var(--lx-gold);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+@media(min-width:701px){.site-footer{padding-bottom:48px}.main-area{padding-bottom:36px}}
+.site-footer p b{font-family:var(--lx-serif);font-size:16px;letter-spacing:.12em;color:#fbe7a6}
+
+/* ---------- スマホの下部メニュー ---------- */
+@media(max-width:700px){
+ .site-shell{box-shadow:none}
+ .bottom-nav{
+  background:linear-gradient(180deg,rgba(6,70,47,.96),rgba(2,44,30,.98));
+  border-top:2px solid var(--lx-gold);
+  box-shadow:0 -8px 24px rgba(0,30,18,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ }
+ .bottom-nav .bottom-item{color:#e8f4e4}
+ .bottom-nav .bottom-item.active{color:#3b2a05;background:var(--lx-gold-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+ .festival-hero::before{border-width:0 0 3px}
+ .section{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),inset 0 0 0 4px rgba(214,169,72,.4),0 10px 22px rgba(3,50,33,.18)}
+ .title-ribbon h2{letter-spacing:.02em;font-size:clamp(17px,5vw,24px)}
+}
+
+/* ---------- スクロールで静かに浮かび上がる ---------- */
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .main-area .section.reveal{
+   animation:lx-rise linear both;
+   animation-timeline:view();
+   animation-range:entry 0% entry 30%;
+  }
+ }
+}
+@keyframes lx-rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+
+/* 動きを減らす設定の端末では、きらめきや光の帯を止める */
+@media(prefers-reduced-motion:reduce){
+ body::after,.hero-sheen,.title-ribbon::after,.reference-hero-v3{animation:none!important}
+ .hero-sheen{background:none}
+ .title-ribbon::after{display:none}
+}

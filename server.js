@@ -148,7 +148,7 @@ function staticFile(req,res,url) {
  if(target!==PUBLIC&&!target.startsWith(PUBLIC+path.sep)) return problem(res,403,'アクセスできません');
  fs.stat(target,(err,st)=>{
   if(err||!st.isFile()) return problem(res,404,'ファイルが見つかりません');
-  res.writeHead(200,{'Content-Type':MIME[path.extname(target)]||'application/octet-stream','Content-Length':st.size,'Cache-Control':'no-cache, must-revalidate','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"});
+  res.writeHead(200,{'Content-Type':MIME[path.extname(target)]||'application/octet-stream','Content-Length':st.size,'Cache-Control':'no-cache, must-revalidate','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"});
   if(req.method==='HEAD')return res.end();fs.createReadStream(target).pipe(res);
  });
 }
